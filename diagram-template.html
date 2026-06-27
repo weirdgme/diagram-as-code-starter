@@ -1,0 +1,92 @@
+<!doctype html>
+<!--
+  STARTER DIAGRAM TEMPLATE  (hand-coded SVG -> PNG)
+  How it works:
+    - The whole diagram is one <svg>. Boxes = <rect>, text = <text>, arrows = <path> + markers.
+    - Service logos load straight from the dashboard-icons CDN via <image href=...>.
+      Swap the slug in the URL (e.g. /svg/docker.svg) for any service:
+      browse names at https://dashboardicons.com  (repo: homarr-labs/dashboard-icons)
+    - Render to PNG with render.py (headless Chromium / Playwright), 2x for crispness.
+  To edit:
+    - Add a card: copy one "CARD" block, change x/y, the accent colour (the thin top <rect>),
+      the logo slug, the title and the meta lines.
+    - Add an arrow: copy a <path class="conn"> line; arrows are right-angle (H = horizontal,
+      V = vertical) so they stay tidy. marker-end puts the arrowhead on the consuming end.
+    - Colours: bg #0d1117, card #1b2230, text #e6edf3, dim #8b95a5, accents are per-card.
+-->
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;padding:0;background:#0d1117;}
+  svg{display:block;font-family:'DejaVu Sans','Segoe UI',sans-serif;}
+  text{fill:#e6edf3;}
+  .sub{fill:#8b95a5;}
+  .col{fill:#c9d1d9;font-weight:bold;letter-spacing:1px;}
+  .hdr{font-weight:bold;}
+  .meta{fill:#8b95a5;}
+  .port{fill:#7fd1e6;font-family:'DejaVu Sans Mono',monospace;}
+  .albl{fill:#9fb0c3;font-family:'DejaVu Sans Mono',monospace;}
+  path.conn{fill:none;stroke-linejoin:round;}
+</style></head><body>
+<svg width="1100" height="600" viewBox="0 0 1100 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- one arrowhead; orient=auto-start-reverse lets you use it on both ends -->
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3 L0,6 z" fill="#58a6ff"/></marker>
+  </defs>
+
+  <rect width="1100" height="600" fill="#0d1117"/>
+
+  <!-- TITLE -->
+  <text x="40" y="52" font-size="28" class="hdr">My Homelab</text>
+  <text x="42" y="80" class="sub" font-size="15">edit this: a one-line summary of the setup</text>
+
+  <!-- GROUP CONTAINER (optional, draw a box around related cards) -->
+  <text x="44" y="118" class="col" font-size="13">EXAMPLE GROUP</text>
+  <rect x="32" y="132" width="1036" height="320" rx="12" fill="#10182a" stroke="#2a3f63" stroke-width="2"/>
+
+  <!-- CARD 1 -->
+  <rect x="60" y="164" width="300" height="120" rx="9" fill="#1b2230" stroke="#3b82f6" stroke-width="1.4"/>
+  <rect x="60" y="164" width="300" height="6" rx="3" fill="#3b82f6"/>            <!-- accent bar -->
+  <image href="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/proxmox.svg" x="74" y="180" width="24" height="24"/>
+  <text x="108" y="199" class="hdr" font-size="16">Proxmox</text>
+  <text x="76" y="227" class="meta" font-size="13">virtualization host</text>
+  <text x="76" y="249" font-size="13"><tspan class="meta">web UI </tspan><tspan class="port">:8006</tspan></text>
+
+  <!-- CARD 2 -->
+  <rect x="400" y="164" width="300" height="120" rx="9" fill="#1b2230" stroke="#10b981" stroke-width="1.4"/>
+  <rect x="400" y="164" width="300" height="6" rx="3" fill="#10b981"/>
+  <image href="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/home-assistant.svg" x="414" y="180" width="24" height="24"/>
+  <text x="448" y="199" class="hdr" font-size="16">Home Assistant</text>
+  <text x="416" y="227" class="meta" font-size="13">automations + devices</text>
+  <text x="416" y="249" font-size="13"><tspan class="meta">web UI </tspan><tspan class="port">:8123</tspan></text>
+
+  <!-- CARD 3 -->
+  <rect x="740" y="164" width="300" height="120" rx="9" fill="#1b2230" stroke="#0ea5e9" stroke-width="1.4"/>
+  <rect x="740" y="164" width="300" height="6" rx="3" fill="#0ea5e9"/>
+  <image href="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/docker.svg" x="754" y="180" width="24" height="24"/>
+  <text x="788" y="199" class="hdr" font-size="16">Docker host</text>
+  <text x="756" y="227" class="meta" font-size="13">your container stacks</text>
+  <text x="756" y="249" font-size="13"><tspan class="meta">portainer </tspan><tspan class="port">:9000</tspan></text>
+
+  <!-- a second row card example -->
+  <rect x="400" y="312" width="300" height="116" rx="9" fill="#1b2230" stroke="#eab308" stroke-width="1.4"/>
+  <rect x="400" y="312" width="300" height="6" rx="3" fill="#eab308"/>
+  <image href="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/minio.svg" x="414" y="328" width="24" height="24"/>
+  <text x="448" y="347" class="hdr" font-size="16">Storage</text>
+  <text x="416" y="375" class="meta" font-size="13">shared storage / S3</text>
+  <text x="416" y="397" font-size="13"><tspan class="meta">S3 </tspan><tspan class="port">:9000</tspan></text>
+
+  <!-- ARROWS (right-angle). H=horizontal move, V=vertical move -->
+  <path class="conn" d="M360,224 H400" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="366" y="216" class="albl" font-size="11">talks to</text>
+  <path class="conn" d="M700,224 H740" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- L-shaped arrow down to the storage card -->
+  <path class="conn" d="M550,284 V312" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- LEGEND -->
+  <rect x="32" y="476" width="320" height="92" rx="10" fill="#0f1420" stroke="#21304a" stroke-width="1.5"/>
+  <text x="48" y="502" class="col" font-size="12">LEGEND</text>
+  <path class="conn" d="M48,524 H90" stroke="#58a6ff" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <text x="100" y="528" class="meta" font-size="12">traffic / request</text>
+  <text x="48" y="552" font-size="11"><tspan class="port">:nnn</tspan><tspan class="meta"> = service port</tspan></text>
+</svg>
+</body></html>
